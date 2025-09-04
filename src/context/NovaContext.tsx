@@ -107,13 +107,13 @@ type NovaAction =
   | { type: "SET_USER"; payload: NovaUser }
   | { type: "UPDATE_USER_PROFILE"; payload: UserProfile }
   | {
-      type: "SET_EXPERIENCE";
-      payload: { experienceName: string; experience: NovaExperience };
-    }
+    type: "SET_EXPERIENCE";
+    payload: { experienceName: string; experience: NovaExperience };
+  }
   | {
-      type: "SET_EXPERIENCES";
-      payload: { [experienceName: string]: NovaExperience };
-    };
+    type: "SET_EXPERIENCES";
+    payload: { [experienceName: string]: NovaExperience };
+  };
 
 // Create context
 export interface NovaContextValue {
@@ -344,6 +344,10 @@ export const NovaProvider: React.FC<NovaProviderProps> = ({
         throw new Error("User must be set before loading experiences");
       }
 
+      if (isExperienceLoaded(experienceName)) {
+        return;
+      }
+
       setLoading(true);
       setError(null);
 
@@ -459,8 +463,7 @@ export const NovaProvider: React.FC<NovaProviderProps> = ({
         const errorMessage =
           error instanceof Error ? error.message : "Unknown error";
         setError(
-          `Failed to load experiences "${
-            experienceNames ? experienceNames.join(", ") : "all"
+          `Failed to load experiences "${experienceNames ? experienceNames.join(", ") : "all"
           }": ${errorMessage}`
         );
 

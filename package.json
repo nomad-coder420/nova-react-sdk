@@ -23,10 +23,6 @@
   "author": "",
   "license": "ISC",
   "description": "",
-  "peerDependencies": {
-    "react": ">=16.8.0",
-    "react-dom": ">=16.8.0"
-  },
   "dependencies": {
     "node-fetch": "^2.7.0"
   },
