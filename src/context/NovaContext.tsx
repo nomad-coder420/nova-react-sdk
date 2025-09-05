@@ -7,8 +7,7 @@ import React, {
 import { callApi } from "../service/api";
 
 export interface NovaConfig {
-  organisationId: string;
-  appId: string;
+  apiKey: string;
   apiEndpoint: string;
   registry: {
     objects: {
@@ -289,14 +288,16 @@ export const NovaProvider: React.FC<NovaProviderProps> = ({
     async (user: SetNovaUser) => {
       const userResponse = await callApi<{ nova_user_id: string }>(
         `${state.config.apiEndpoint}/api/v1/users/create-user/`,
+        state.config.apiKey,
         {
           method: "POST",
           body: JSON.stringify({
-            organisation_id: state.config.organisationId,
-            app_id: state.config.appId,
             user_id: user.userId,
             user_profile: user.userProfile,
           }),
+          headers: {
+            "Authorization": `Bearer ${state.config.apiKey}`,
+          },
         }
       );
 
@@ -323,11 +324,10 @@ export const NovaProvider: React.FC<NovaProviderProps> = ({
 
       await callApi<{ nova_user_id: string }>(
         `${state.config.apiEndpoint}/api/v1/users/update-user-profile/`,
+        state.config.apiKey,
         {
           method: "POST",
           body: JSON.stringify({
-            organisation_id: state.config.organisationId,
-            app_id: state.config.appId,
             user_id: state.user.novaUserId,
             user_profile: userProfile,
           }),
@@ -354,11 +354,10 @@ export const NovaProvider: React.FC<NovaProviderProps> = ({
       try {
         const data = await callApi<NovaExperienceResponse>(
           `${state.config.apiEndpoint}/api/v1/user-experience/get-experience/`,
+          state.config.apiKey,
           {
             method: "POST",
             body: JSON.stringify({
-              organisation_id: state.config.organisationId,
-              app_id: state.config.appId,
               user_id: state.user.novaUserId,
               experience_name: experienceName,
             }),
@@ -418,11 +417,10 @@ export const NovaProvider: React.FC<NovaProviderProps> = ({
       try {
         const data = await callApi<GetExperiencesResponse>(
           `${state.config.apiEndpoint}/api/v1/user-experience/get-experiences/`,
+          state.config.apiKey,
           {
             method: "POST",
             body: JSON.stringify({
-              organisation_id: state.config.organisationId,
-              app_id: state.config.appId,
               user_id: state.user.novaUserId,
               experience_names: experienceNames,
             }),
@@ -521,19 +519,17 @@ export const NovaProvider: React.FC<NovaProviderProps> = ({
   const trackEvent = useCallback(
     async (eventName: string, eventData?: Record<string, any>) => {
       if (
-        !state.config.organisationId ||
-        !state.config.appId ||
+        !state.config.apiKey ||
         !state.user?.novaUserId
       )
         return;
 
       await callApi<{ event_id: string }>(
         `${state.config.apiEndpoint}/api/v1/metrics/track-event/`,
+        state.config.apiKey,
         {
           method: "POST",
           body: JSON.stringify({
-            organisation_id: state.config.organisationId,
-            app_id: state.config.appId,
             user_id: state.user.novaUserId,
             event_name: eventName,
             event_data: eventData || {},

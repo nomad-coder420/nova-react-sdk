@@ -28,8 +28,7 @@ Config
 
 ```ts
 interface NovaConfig {
-	organisationId: string;
-	appId: string;
+	apiKey: string;
 	apiEndpoint: string;
 	registry: {
 		objects: {

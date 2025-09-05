@@ -1,8 +1,8 @@
 ## Core concepts
 
-### Organisation and App
+### Authentication
 
-All API calls require `organisationId` and `appId`. These identify the tenant and product/workspace.
+All API calls require an `apiKey` for authentication. This key identifies the organisation and app context for your SDK integration.
 
 ### Registry
 
@@ -52,7 +52,7 @@ A named configurable unit (e.g., `ui-theme`). Contains typed keys with defaults.
 
 Mapping to SDK
 
-- Provider config: `organisationId`, `appId`, `apiEndpoint`, `registry`
+- Provider config: `apiKey`, `apiEndpoint`, `registry`
 - `setUser({ userId, userProfile })`
 - `loadExperience("landing")` or `loadAllExperiences()`
 - `useNovaExperience("landing")`

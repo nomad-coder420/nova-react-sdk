@@ -8,8 +8,7 @@ import NovaRegistry from "./nova-objects.json";
 
 <NovaProvider
 	config={{
-		organisationId: process.env.NOVA_ORG_ID!,
-		appId: process.env.NOVA_APP_ID!,
+		apiKey: process.env.NOVA_API_KEY!,
 		apiEndpoint: process.env.NOVA_API_ENDPOINT!,
 		registry: NovaRegistry,
 	}}
@@ -20,8 +19,7 @@ import NovaRegistry from "./nova-objects.json";
 
 Config fields
 
-- `organisationId`: string UUID
-- `appId`: string UUID
+- `apiKey`: SDK API key for authentication
 - `apiEndpoint`: Nova Manager base URL
 - `registry`: your objects/experiences definition
 

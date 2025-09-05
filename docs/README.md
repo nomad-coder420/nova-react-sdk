@@ -9,7 +9,7 @@ A comprehensive, practical guide to integrating Nova into your React or React Na
 
 ### Prerequisites
 
-- You have a Nova organisation and app IDs
+- You have a Nova SDK API key
 - Nova Manager API is reachable (apiEndpoint)
 - Basic React/TypeScript familiarity
 
@@ -31,7 +31,7 @@ A comprehensive, practical guide to integrating Nova into your React or React Na
 
 - Install: `npm i nova-react-sdk`
 - Create `nova-objects.json` with at least one experience and object
-- Wrap your app in `NovaProvider` with `organisationId`, `appId`, `apiEndpoint`
+- Wrap your app in `NovaProvider` with `apiKey`, `apiEndpoint`
 - Call `setUser({ userId, userProfile })` at startup
 - Call `loadAllExperiences()` and render with `useNovaExperience("<experience>")`
 
@@ -43,8 +43,7 @@ import NovaRegistry from "./nova-objects.json";
 
 <NovaProvider
 	config={{
-		organisationId: process.env.NOVA_ORG_ID!,
-		appId: process.env.NOVA_APP_ID!,
+		apiKey: process.env.NOVA_API_KEY!,
 		apiEndpoint: process.env.NOVA_API_ENDPOINT!,
 		registry: NovaRegistry,
 	}}

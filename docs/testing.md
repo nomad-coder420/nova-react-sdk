@@ -21,8 +21,7 @@ test("renders landing experience", async () => {
 	render(
 		<NovaProvider
 			config={{
-				organisationId: "org",
-				appId: "app",
+				apiKey: "test-api-key",
 				apiEndpoint: "http://localhost:8000",
 				registry: NovaRegistry,
 			}}
